@@ -1,0 +1,504 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   STMfan v3 — SUBLUNARY OBSERVATORY DESIGN SYSTEM
+   Modern Web Standards:
+   - color-scheme: light dark + <meta name="color-scheme"> :has() mapping
+   - light-dark() tokens with @media (prefers-color-scheme: dark) fallback
+   - CSS Scroll-Driven Animations with @supports feature detection
+   - View Transitions API circular iris & directional text morphing
+   - Strict prefers-reduced-motion accessibility compliance
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw Palette Pairs (Daylight Heliograph Parchment vs Nocturnal Lunar Slate) */
+  --bg-light: #f4f0e6;
+  --bg-dark: #090b10;
+
+  --surface-light: rgba(255, 252, 245, 0.72);
+  --surface-dark: rgba(16, 21, 33, 0.68);
+
+  --surface-strong-light: rgba(248, 244, 234, 0.92);
+  --surface-strong-dark: rgba(13, 17, 27, 0.88);
+
+  --surface-elevated-light: #ebe4d4;
+  --surface-elevated-dark: #131926;
+
+  --ink-light: #121724;
+  --ink-dark: #eaf0fa;
+
+  --ink-muted-light: #4e596f;
+  --ink-muted-dark: #93a1bc;
+
+  --ink-faint-light: #788296;
+  --ink-faint-dark: #63718d;
+
+  --gold-light: #9b6b20;
+  --gold-dark: #d8b26e;
+
+  --cyan-light: #166e88;
+  --cyan-dark: #67d5e8;
+
+  --line-light: rgba(18, 23, 36, 0.13);
+  --line-dark: rgba(234, 240, 250, 0.12);
+
+  --line-strong-light: rgba(155, 107, 32, 0.38);
+  --line-strong-dark: rgba(216, 178, 110, 0.34);
+
+  --glow-gold-light: rgba(155, 107, 32, 0.14);
+  --glow-gold-dark: rgba(216, 178, 110, 0.18);
+
+  --glow-cyan-light: rgba(22, 110, 136, 0.12);
+  --glow-cyan-dark: rgba(103, 213, 232, 0.15);
+
+  --scrollbar-track-light: #ebe4d4;
+  --scrollbar-track-dark: #0d111a;
+  --scrollbar-thumb-light: #8e7b5c;
+  --scrollbar-thumb-dark: #3f4b66;
+
+  /* Mandatory fallback before light-dark() */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-strong: var(--surface-strong-light);
+  --surface-elevated: var(--surface-elevated-light);
+  --ink: var(--ink-light);
+  --ink-muted: var(--ink-muted-light);
+  --ink-faint: var(--ink-faint-light);
+  --gold: var(--gold-light);
+  --cyan: var(--cyan-light);
+  --line: var(--line-light);
+  --line-strong: var(--line-strong-light);
+  --glow-gold: var(--glow-gold-light);
+  --glow-cyan: var(--glow-cyan-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-strong: var(--surface-strong-dark);
+    --surface-elevated: var(--surface-elevated-dark);
+    --ink: var(--ink-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --ink-faint: var(--ink-faint-dark);
+    --gold: var(--gold-dark);
+    --cyan: var(--cyan-dark);
+    --line: var(--line-dark);
+    --line-strong: var(--line-strong-dark);
+    --glow-gold: var(--glow-gold-dark);
+    --glow-cyan: var(--glow-cyan-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-strong: light-dark(var(--surface-strong-light), var(--surface-strong-dark));
+    --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --ink-faint: light-dark(var(--ink-faint-light), var(--ink-faint-dark));
+    --gold: light-dark(var(--gold-light), var(--gold-dark));
+    --cyan: light-dark(var(--cyan-light), var(--cyan-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --line-strong: light-dark(var(--line-strong-light), var(--line-strong-dark));
+    --glow-gold: light-dark(var(--glow-gold-light), var(--glow-gold-dark));
+    --glow-cyan: light-dark(var(--glow-cyan-light), var(--glow-cyan-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+
+  /* Map <meta name="color-scheme"> override directly to CSS color-scheme */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Native UI theming */
+  accent-color: var(--gold);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  /* Theme iris transition origin defaults */
+  --iris-x: 92%;
+  --iris-y: 36px;
+}
+
+/* Legacy scrollbar fallback for older WebKit/Blink without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+/* Non-color theme branching for subtle editorial art treatment */
+:root {
+  --art-filter: saturate(0.86) contrast(1.04) brightness(1.06);
+  --art-plate-opacity: 0.24;
+  --vignette-top: rgba(244, 240, 230, 0.78);
+  --vignette-bottom: rgba(244, 240, 230, 0.96);
+
+  @media (prefers-color-scheme: dark) {
+    --art-filter: saturate(1.04) contrast(1.06) brightness(0.82);
+    --art-plate-opacity: 0.36;
+    --vignette-top: rgba(9, 11, 16, 0.56);
+    --vignette-bottom: rgba(9, 11, 16, 0.96);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --art-filter: saturate(1.04) contrast(1.06) brightness(0.82);
+  --art-plate-opacity: 0.36;
+  --vignette-top: rgba(9, 11, 16, 0.56);
+  --vignette-bottom: rgba(9, 11, 16, 0.96);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  --art-filter: saturate(0.86) contrast(1.04) brightness(1.06);
+  --art-plate-opacity: 0.24;
+  --vignette-top: rgba(244, 240, 230, 0.78);
+  --vignette-bottom: rgba(244, 240, 230, 0.96);
+}
+
+/* Toggle icon non-color branching: works cleanly with zero JS lag */
+.theme-icon-to-light {
+  display: none;
+}
+.theme-icon-to-dark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-light {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-dark {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-light {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-to-light {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-to-dark {
+  display: inline-flex;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  position: relative;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision Archival Glass Card */
+.observatory-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  transition:
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.observatory-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--glow-gold),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.observatory-card:hover {
+  border-color: var(--line-strong);
+}
+
+.observatory-card:hover::before {
+  opacity: 1;
+}
+
+/* Corner precision ticks */
+.corner-ticks {
+  position: relative;
+}
+.corner-ticks::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--gold) 10px, transparent 10px) 0 0,
+    linear-gradient(to bottom, var(--gold) 10px, transparent 10px) 0 0,
+    linear-gradient(to left, var(--gold) 10px, transparent 10px) 100% 0,
+    linear-gradient(to bottom, var(--gold) 10px, transparent 10px) 100% 0,
+    linear-gradient(to right, var(--gold) 10px, transparent 10px) 0 100%,
+    linear-gradient(to top, var(--gold) 10px, transparent 10px) 0 100%,
+    linear-gradient(to left, var(--gold) 10px, transparent 10px) 100% 100%,
+    linear-gradient(to top, var(--gold) 10px, transparent 10px) 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 10px 1px, 1px 10px;
+  opacity: 0.48;
+  transition: opacity 0.35s ease;
+}
+.corner-ticks:hover::after {
+  opacity: 0.95;
+}
+
+/* Subtle paper/film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ==========================================================================
+   NATIVE CSS SCROLL-DRIVEN ANIMATIONS (with strict feature detection)
+   ========================================================================== */
+@keyframes scroll-progress-scale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes plate-parallax-drift {
+  from {
+    transform: translate3d(0, -6%, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(0, 6%, 0) scale(1.02);
+  }
+}
+
+@keyframes editorial-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .sda-progress-bar {
+      transform-origin: left center;
+      animation: scroll-progress-scale auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+
+    .sda-parallax-plate {
+      animation: plate-parallax-drift auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .sda-reveal {
+      animation: editorial-reveal auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 34%;
+    }
+  }
+}
+
+/* ==========================================================================
+   AMBIENT KINETIC ANIMATIONS (Opt-in via prefers-reduced-motion + pause toggle)
+   ========================================================================== */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes phigros-scan {
+  0%,
+  100% {
+    transform: translateX(-28%) rotate(-2.2deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(28%) rotate(2.2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes subtle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pulse-beacon {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="paused"]) .animate-vinyl-spin {
+    animation: vinyl-spin 22s linear infinite;
+  }
+  :root:not([data-motion="paused"]) .animate-phigros-scan {
+    animation: phigros-scan 5.4s ease-in-out infinite;
+  }
+  :root:not([data-motion="paused"]) .animate-subtle-float {
+    animation: subtle-float 6.5s ease-in-out infinite;
+  }
+  :root:not([data-motion="paused"]) .animate-pulse-beacon {
+    animation: pulse-beacon 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+/* Pause state override for scroll-driven and continuous motion */
+:root[data-motion="paused"] .sda-parallax-plate,
+:root[data-motion="paused"] .sda-reveal {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   VIEW TRANSITIONS API (Circular Iris Theme Switch + Locale Morph)
+   ========================================================================== */
+@keyframes iris-reveal {
+  from {
+    clip-path: circle(0px at var(--iris-x) var(--iris-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--iris-x) var(--iris-y));
+  }
+}
+
+html.theme-transitioning::view-transition-old(root),
+html.theme-transitioning::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-transitioning::view-transition-new(root) {
+  animation: iris-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .sda-parallax-plate,
+  .sda-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Focus indicators — high contrast & never clipped */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Seamless horizontal separator with central meridian diamond */
+.meridian-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong) 22%, var(--line) 50%, var(--line-strong) 78%, transparent);
+}
+.meridian-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gold);
+  background: var(--bg);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
