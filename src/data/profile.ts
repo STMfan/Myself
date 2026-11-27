@@ -75,13 +75,13 @@ export const LINKS = {
 } as const;
 
 export const ACTS = [
-  { id: 'act-hero', roman: 'I', label: { zh: '序幕 · 月下', en: 'PROLOGUE · SUBLUNARY' }, coord: '00°00′N' },
-  { id: 'act-identity', roman: 'II', label: { zh: '观测者档案', en: 'OBSERVER DOSSIER' }, coord: '14°28′N' },
-  { id: 'act-craft', roman: 'III', label: { zh: '构筑与运维', en: 'CRAFT & INFRA' }, coord: '31°14′N' },
-  { id: 'act-collab', roman: 'IV', label: { zh: '委托与开源', en: 'COMMISSIONS & OSS' }, coord: '49°06′N' },
-  { id: 'act-ludography', roman: 'V', label: { zh: '游历与人物志', en: 'LUDOGRAPHY & CAST' }, coord: '66°33′N' },
-  { id: 'act-archive', roman: 'VI', label: { zh: '声波与星档', en: 'FREQUENCY & VAULT' }, coord: '81°42′N' },
-  { id: 'act-transmission', roman: 'VII', label: { zh: '朔望联络', en: 'SYZYGY SIGNAL' }, coord: '90°00′N' },
+  { id: 'act-hero', roman: 'I', label: { zh: '序幕 · 月下', en: 'Prologue' }, coord: '00°00′N' },
+  { id: 'act-identity', roman: 'II', label: { zh: '档案', en: 'Dossier' }, coord: '14°28′N' },
+  { id: 'act-craft', roman: 'III', label: { zh: '构筑', en: 'Craft' }, coord: '31°14′N' },
+  { id: 'act-collab', roman: 'IV', label: { zh: '委托', en: 'Commissions' }, coord: '49°06′N' },
+  { id: 'act-ludography', roman: 'V', label: { zh: '游历', en: 'Ludography' }, coord: '66°33′N' },
+  { id: 'act-archive', roman: 'VI', label: { zh: '星档', en: 'Archive' }, coord: '81°42′N' },
+  { id: 'act-transmission', roman: 'VII', label: { zh: '联络', en: 'Signal' }, coord: '90°00′N' },
 ] as const;
 
 export const PROFILE_COPY = {

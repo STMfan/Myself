@@ -219,13 +219,13 @@
   --art-filter: saturate(0.84) contrast(1.03) brightness(1.05);
   --vignette-top: rgba(244, 240, 230, 0.72);
   --astrolabe-dark-opacity: 0;
-  --astrolabe-light-opacity: 0.62;
+  --astrolabe-light-opacity: 0.36;
 
   @media (prefers-color-scheme: dark) {
     --art-plate-opacity: 0.42;
     --art-filter: saturate(1.04) contrast(1.06) brightness(0.86);
     --vignette-top: rgba(9, 11, 16, 0.52);
-    --astrolabe-dark-opacity: 0.72;
+    --astrolabe-dark-opacity: 0.68;
     --astrolabe-light-opacity: 0;
   }
 }
@@ -234,7 +234,7 @@
   --art-plate-opacity: 0.42;
   --art-filter: saturate(1.04) contrast(1.06) brightness(0.86);
   --vignette-top: rgba(9, 11, 16, 0.52);
-  --astrolabe-dark-opacity: 0.72;
+  --astrolabe-dark-opacity: 0.68;
   --astrolabe-light-opacity: 0;
 }
 
@@ -243,7 +243,25 @@
   --art-filter: saturate(0.84) contrast(1.03) brightness(1.05);
   --vignette-top: rgba(244, 240, 230, 0.72);
   --astrolabe-dark-opacity: 0;
-  --astrolabe-light-opacity: 0.62;
+  --astrolabe-light-opacity: 0.36;
+}
+
+@media (orientation: portrait) {
+  :root {
+    --astrolabe-light-opacity: 0.24;
+    @media (prefers-color-scheme: dark) {
+      --astrolabe-dark-opacity: 0.5;
+      --astrolabe-light-opacity: 0;
+    }
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --astrolabe-dark-opacity: 0.5;
+    --astrolabe-light-opacity: 0;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    --astrolabe-dark-opacity: 0;
+    --astrolabe-light-opacity: 0.24;
+  }
 }
 
 /* Toggle icon non-color branching: works cleanly with zero JS lag */

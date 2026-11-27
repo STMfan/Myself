@@ -115,7 +115,7 @@ export function OpticalRail({
                 >
                   {act.roman}
                 </span>
-                <span className="max-w-[104px] truncate font-medium">
+                <span className="whitespace-nowrap font-medium">
                   {act.label[locale].split(' · ')[0]}
                 </span>
               </button>
