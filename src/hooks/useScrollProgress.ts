@@ -1,16 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ACTS } from '../data/profile';
+import { CHAPTERS } from '../data/profile';
 
 type ScrollListener = (progress: number) => void;
 
-/**
- * Zero-thrash, high-FPS scroll controller:
- * - Native hardware-composited scrolling (no permanent JS RAF loop or wheel hijacking).
- * - Event-driven IntersectionObserver for active Act tracking (0% idle CPU, zero per-frame reflow).
- * - Coalesced passive scroll subscriber for GPU-only backdrop transforms (zero React re-renders during scroll).
- */
 export function useScrollProgress() {
-  const [activeActIndex, setActiveActIndex] = useState(0);
+  const [activeChapterIndex, setActiveChapterIndex] = useState(0);
   const listenersRef = useRef<Set<ScrollListener>>(new Set());
   const progressRef = useRef(0);
 
@@ -23,7 +17,6 @@ export function useScrollProgress() {
   }, []);
 
   useEffect(() => {
-    // 1. Track active Act using IntersectionObserver (zero getBoundingClientRect loops)
     const visibleMap = new Map<string, number>();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -38,14 +31,14 @@ export function useScrollProgress() {
 
         let bestIdx = 0;
         let bestRatio = -1;
-        for (let i = 0; i < ACTS.length; i++) {
-          const ratio = visibleMap.get(ACTS[i].id);
+        for (let i = 0; i < CHAPTERS.length; i++) {
+          const ratio = visibleMap.get(CHAPTERS[i].id);
           if (ratio !== undefined && ratio >= bestRatio) {
             bestRatio = ratio;
             bestIdx = i;
           }
         }
-        setActiveActIndex((prev) => (prev === bestIdx ? prev : bestIdx));
+        setActiveChapterIndex((prev) => (prev === bestIdx ? prev : bestIdx));
       },
       {
         rootMargin: '-28% 0px -46% 0px',
@@ -53,12 +46,11 @@ export function useScrollProgress() {
       },
     );
 
-    for (const act of ACTS) {
-      const el = document.getElementById(act.id);
+    for (const ch of CHAPTERS) {
+      const el = document.getElementById(ch.id);
       if (el) observer.observe(el);
     }
 
-    // 2. Coalesced passive scroll listener (only fires while scrolling, 0% idle CPU)
     let rafId = 0;
     const emitProgress = () => {
       rafId = 0;
@@ -86,15 +78,15 @@ export function useScrollProgress() {
     };
   }, []);
 
-  const scrollToAct = useCallback((actId: string) => {
-    const el = document.getElementById(actId);
+  const scrollToChapter = useCallback((id: string) => {
+    const el = document.getElementById(id);
     if (!el) return;
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
   return {
-    activeActIndex,
+    activeChapterIndex,
     subscribeProgress,
-    scrollToAct,
+    scrollToChapter,
   };
 }

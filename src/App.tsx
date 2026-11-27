@@ -1,18 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ObservatoryBackdrop } from './components/ObservatoryBackdrop';
 import { OpticalRail } from './components/OpticalRail';
-import { MagneticCursor } from './components/MagneticCursor';
 import { ToastHud } from './components/ToastHud';
 import { ActHero } from './components/ActHero';
-import { ActIdentity } from './components/ActIdentity';
-import { ActCraft } from './components/ActCraft';
-import { ActCollaborations } from './components/ActCollaborations';
-import { ActLudography } from './components/ActLudography';
-import { ActFrequencyArchive } from './components/ActFrequencyArchive';
-import { ActTransmission } from './components/ActTransmission';
+import { ActAboutCraft } from './components/ActAboutCraft';
+import { ActWork } from './components/ActWork';
+import { ActGames } from './components/ActGames';
+import { ActCharacters } from './components/ActCharacters';
+import { ActMusicArchive } from './components/ActMusicArchive';
+import { ActContact } from './components/ActContact';
 import { useTheme } from './hooks/useTheme';
 import { useLocale } from './hooks/useLocale';
 import { useScrollProgress } from './hooks/useScrollProgress';
+import { useSpringReveal } from './hooks/useSpringReveal';
 
 export function App() {
   const { toggleTheme } = useTheme();
@@ -21,7 +21,8 @@ export function App() {
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
-  const { activeActIndex, subscribeProgress, scrollToAct } = useScrollProgress();
+  const { activeChapterIndex, subscribeProgress, scrollToChapter } = useScrollProgress();
+  useSpringReveal();
 
   useEffect(() => {
     if (motionPaused) {
@@ -35,9 +36,7 @@ export function App() {
     async (text: string, label: string) => {
       try {
         await navigator.clipboard.writeText(text);
-        setToast(
-          locale === 'zh' ? `已复制 ${label}：${text}` : `Copied ${label}: ${text}`,
-        );
+        setToast(locale === 'zh' ? `已复制 ${label}：${text}` : `Copied ${label}: ${text}`);
       } catch {
         setToast(locale === 'zh' ? `${label}：${text}` : `${label}: ${text}`);
       }
@@ -46,55 +45,51 @@ export function App() {
       }
       toastTimerRef.current = window.setTimeout(() => {
         setToast(null);
-      }, 2800);
+      }, 2600);
     },
     [locale],
   );
 
   return (
     <div className="relative min-h-screen">
-      {/* Persistent High-FPS Pre-Rendered Astrolabe & Celestial Graticule */}
+      {/* Under-damped Spring Physics Pre-Rendered Astrolabe */}
       <ObservatoryBackdrop
         subscribeProgress={subscribeProgress}
         motionPaused={motionPaused}
       />
 
-      {/* Demand-Driven Precision Reticle Cursor (0% idle CPU) */}
-      <MagneticCursor motionPaused={motionPaused} />
-
-      {/* Persistent Top Vernier Observatory Navigation Rail */}
+      {/* Minimal Floating Top Rail with Spring Sliding Indicator */}
       <OpticalRail
         locale={locale}
         onToggleLocale={toggleLocale}
         onToggleTheme={toggleTheme}
         motionPaused={motionPaused}
         onToggleMotion={() => setMotionPaused((prev) => !prev)}
-        activeActIndex={activeActIndex}
+        activeChapterIndex={activeChapterIndex}
         subscribeProgress={subscribeProgress}
-        onJumpAct={scrollToAct}
+        onJumpChapter={scrollToChapter}
       />
 
-      {/* Single-Take Continuous 7-Act Narrative Descent */}
       <main id="main-content" className="relative">
         <ActHero
           locale={locale}
-          onEnterDescent={() => scrollToAct('act-identity')}
-          onJumpContact={() => scrollToAct('act-transmission')}
+          onExplore={() => scrollToChapter('ch-about')}
+          onJumpContact={() => scrollToChapter('ch-contact')}
         />
-        <ActIdentity locale={locale} onCopy={handleCopy} />
-        <ActCraft locale={locale} />
-        <ActCollaborations
+        <ActAboutCraft locale={locale} />
+        <ActWork
           locale={locale}
-          onJumpContact={() => scrollToAct('act-transmission')}
+          onJumpContact={() => scrollToChapter('ch-contact')}
         />
-        <ActLudography locale={locale} onCopy={handleCopy} />
-        <ActFrequencyArchive locale={locale} />
+        <ActGames locale={locale} onCopy={handleCopy} />
+        <ActCharacters locale={locale} />
+        <ActMusicArchive locale={locale} />
       </main>
 
-      <ActTransmission
+      <ActContact
         locale={locale}
         onCopy={handleCopy}
-        onBackToTop={() => scrollToAct('act-hero')}
+        onBackTop={() => scrollToChapter('ch-hero')}
       />
 
       <ToastHud message={toast} />

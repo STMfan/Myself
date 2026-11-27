@@ -1,26 +1,26 @@
-import { ArrowDown, ArrowUpRight, Compass } from 'lucide-react';
-import { ASSETS, LINKS, PROFILE_COPY, type Locale } from '../data/profile';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ASSETS, COPY, LINKS, type Locale } from '../data/profile';
 
 interface ActHeroProps {
   locale: Locale;
-  onEnterDescent: () => void;
+  onExplore: () => void;
   onJumpContact: () => void;
 }
 
-export function ActHero({ locale, onEnterDescent, onJumpContact }: ActHeroProps) {
+export function ActHero({ locale, onExplore, onJumpContact }: ActHeroProps) {
   const isZh = locale === 'zh';
 
   return (
     <section
-      id="act-hero"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-4 pb-8 pt-20 sm:px-10 sm:pb-12 sm:pt-24 lg:px-16"
+      id="ch-hero"
+      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-12 pt-24 sm:px-10 sm:pb-16 lg:px-16"
     >
-      {/* Bespoke Atmospheric Observatory Horizon Plate with Seamless Fade */}
+      {/* Pre-rendered moonlit observatory horizon plate */}
       <div
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         style={{
-          maskImage: 'linear-gradient(180deg, black 0%, black 66%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(180deg, black 0%, black 66%, transparent 100%)',
+          maskImage: 'linear-gradient(180deg, black 0%, black 58%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(180deg, black 0%, black 58%, transparent 100%)',
         }}
       >
         <img
@@ -30,123 +30,74 @@ export function ActHero({ locale, onEnterDescent, onJumpContact }: ActHeroProps)
           decoding="async"
           fetchPriority="high"
           className="sda-parallax-plate h-full w-full object-cover object-center"
-          style={{
-            filter: 'var(--art-filter)',
-            opacity: 'var(--art-plate-opacity)',
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, var(--vignette-top) 0%, transparent 45%, transparent 100%)',
-          }}
+          style={{ opacity: 'var(--hero-plate-opacity)' }}
         />
       </div>
 
-      {/* Top Editorial Telemetry Strip */}
-      <div
-        className="relative z-20 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 border-b pb-3 sm:pb-4"
-        style={{ borderColor: 'var(--line)' }}
-      >
+      <div className="relative z-20 mx-auto w-full max-w-7xl">
         <div
-          className="font-mono-tech flex items-center gap-2.5 text-[10px] tracking-[0.18em] sm:text-[11px]"
-          style={{ color: 'var(--ink-muted)' }}
+          className="max-w-3xl rounded-2xl p-5 sm:p-0 sm:bg-transparent"
+          style={{
+            background: 'radial-gradient(ellipse at 25% 65%, var(--bg) 28%, transparent 82%)',
+          }}
         >
-          <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
-            <span
-              className="animate-pulse-beacon absolute inline-flex h-full w-full rounded-full"
-              style={{ backgroundColor: 'var(--cyan)' }}
-            />
-            <span
-              className="relative inline-flex h-2 w-2 rounded-full sm:h-2.5 sm:w-2.5"
-              style={{ backgroundColor: 'var(--cyan)' }}
-            />
-          </span>
-          <span>OBSERVATORY V3 // SINGLE-TAKE</span>
-        </div>
-        <div
-          className="font-mono-tech flex items-center gap-4 text-[10px] tracking-[0.16em] sm:text-[11px]"
-          style={{ color: 'var(--ink-muted)' }}
-        >
-          <span>LAT 00°00′N</span>
-          <span style={{ color: 'var(--gold)' }}>STMfan · MALE</span>
-        </div>
-      </div>
-
-      {/* Monumental Hero Composition */}
-      <div className="relative z-20 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-end gap-8 py-6 sm:gap-10 sm:py-10 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <div
-            className="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] sm:mb-5 sm:px-3.5 sm:py-1.5 sm:text-xs"
-            style={{ borderColor: 'var(--line-strong)', background: 'var(--surface)' }}
-          >
-            <Compass className="h-3.5 w-3.5" style={{ color: 'var(--gold)' }} />
-            <span className="font-mono-tech tracking-[0.15em]" style={{ color: 'var(--gold)' }}>
-              {isZh ? '个人主页 · 月下观测室' : 'PERSONAL OBSERVATORY · SUBLUNARY'}
-            </span>
+          <div className="overflow-hidden">
+            <h1
+              className={`hero-rise-1 font-display font-medium tracking-[-0.02em] ${
+                isZh ? 'text-hero-zh' : 'text-hero-en'
+              }`}
+            >
+              {COPY.slogan[locale]}
+            </h1>
           </div>
 
-          <h1
-            className={`font-display font-medium tracking-[-0.02em] ${
-              isZh ? 'text-hero-zh' : 'text-hero-en'
-            }`}
-          >
-            <span className="block">{PROFILE_COPY.slogan[locale]}</span>
-          </h1>
-
-          {/* Secondary bilingual echo line */}
           <p
-            className="font-display text-hero-echo mt-3 italic tracking-wide sm:mt-4"
-            style={{ color: 'var(--gold)' }}
-          >
-            {isZh ? PROFILE_COPY.slogan.en : PROFILE_COPY.slogan.zh}
-          </p>
-
-          <p
-            className="text-lead-fluid mt-5 max-w-2xl leading-relaxed sm:mt-6"
+            className="hero-rise-2 font-display text-hero-echo mt-3 italic sm:mt-4"
             style={{ color: 'var(--ink-muted)' }}
           >
-            {PROFILE_COPY.heroLead[locale]}
+            {isZh ? COPY.slogan.en : COPY.slogan.zh}
           </p>
 
-          {/* Primary Action Pair */}
-          <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
+          <p
+            className="hero-rise-2 text-body mt-5 font-medium sm:mt-6"
+            style={{ color: 'var(--ink)' }}
+          >
+            {COPY.heroMeta[locale]}
+          </p>
+
+          <div className="hero-rise-3 mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
             <button
               type="button"
-              onClick={onEnterDescent}
-              data-cursor="DESCEND"
-              className="group inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide transition-transform duration-200 hover:-translate-y-0.5 sm:px-6 sm:py-3.5 sm:text-sm"
+              onClick={onExplore}
+              className="spring-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
               style={{
                 backgroundColor: 'var(--ink)',
                 color: 'var(--bg)',
               }}
             >
-              <span>{isZh ? '开启观测旅程' : 'Begin Descent'}</span>
-              <ArrowDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
+              <span>{COPY.heroCtaPrimary[locale]}</span>
+              <ArrowDown className="h-4 w-4" />
             </button>
 
             <button
               type="button"
               onClick={onJumpContact}
-              data-cursor="SIGNAL"
-              className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-medium transition-colors hover:border-[var(--gold)] sm:px-6 sm:py-3.5 sm:text-sm"
+              className="spring-btn inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium"
               style={{
                 borderColor: 'var(--line-strong)',
-                background: 'var(--surface)',
+                backgroundColor: 'var(--surface)',
                 color: 'var(--ink)',
               }}
             >
-              <span>{isZh ? '委托与联络' : 'Commissions & Signal'}</span>
-              <ArrowUpRight className="h-4 w-4" style={{ color: 'var(--gold)' }} />
+              <span>{COPY.heroCtaContact[locale]}</span>
+              <ArrowUpRight className="h-4 w-4" style={{ color: 'var(--accent)' }} />
             </button>
 
             <a
               href={LINKS.github}
               target="_blank"
               rel="noreferrer"
-              data-cursor="GITHUB"
-              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[11px] tracking-widest transition-colors hover:text-[var(--gold)] sm:px-4 sm:py-3 sm:text-xs"
+              className="spring-btn font-mono-tech inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-xs font-medium"
               style={{ color: 'var(--ink-muted)' }}
             >
               <span>github.com/STMfan</span>
@@ -154,62 +105,6 @@ export function ActHero({ locale, onEnterDescent, onJumpContact }: ActHeroProps)
             </a>
           </div>
         </div>
-
-        {/* Right Telemetry Index Card */}
-        <div className="lg:col-span-4">
-          <div className="observatory-card corner-ticks rounded-2xl p-5 sm:p-6">
-            <div
-              className="mb-4 flex items-center justify-between border-b pb-2.5"
-              style={{ borderColor: 'var(--line)' }}
-            >
-              <span className="font-mono-tech text-[10px] tracking-[0.22em]" style={{ color: 'var(--gold)' }}>
-                FIELD TELEMETRY
-              </span>
-              <span className="font-mono-tech text-[10px]" style={{ color: 'var(--cyan)' }}>
-                ONLINE
-              </span>
-            </div>
-            <dl className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 lg:grid-cols-1">
-              {PROFILE_COPY.heroStats.map((item) => (
-                <div key={item.label.en} className="space-y-0.5">
-                  <dt
-                    className="font-mono-tech text-[10px] uppercase tracking-[0.16em]"
-                    style={{ color: 'var(--ink-faint)' }}
-                  >
-                    {item.label[locale]}
-                  </dt>
-                  <dd className="text-xs font-medium sm:text-sm" style={{ color: 'var(--ink)' }}>
-                    {item.value[locale]}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Scroll Cue */}
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between pt-2">
-        <button
-          type="button"
-          onClick={onEnterDescent}
-          data-cursor="SCROLL"
-          className="font-mono-tech group flex items-center gap-3 text-[10px] tracking-[0.2em] transition-colors hover:text-[var(--gold)] sm:text-[11px]"
-          style={{ color: 'var(--ink-muted)' }}
-        >
-          <span
-            className="inline-block h-px w-8 transition-all duration-300 group-hover:w-14 sm:w-10"
-            style={{ backgroundColor: 'var(--gold)' }}
-          />
-          <span>{PROFILE_COPY.heroScrollHint[locale]}</span>
-        </button>
-
-        <span
-          className="font-mono-tech hidden text-[11px] tracking-[0.2em] sm:inline"
-          style={{ color: 'var(--ink-faint)' }}
-        >
-          01 / 07
-        </span>
       </div>
     </section>
   );

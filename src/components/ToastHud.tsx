@@ -9,25 +9,25 @@ export function ToastHud({ message }: ToastHudProps) {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 transition-all duration-300"
+      className="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2"
       style={{
         opacity: message ? 1 : 0,
-        transform: message ? 'translate(-50%, 0)' : 'translate(-50%, 14px)',
+        transform: message ? 'translate(-50%, 0) scale(1)' : 'translate(-50%, 16px) scale(0.94)',
+        transition: 'opacity 0.25s ease, transform 0.45s var(--ease-expo-out)',
       }}
     >
       {message && (
         <div
-          className="font-mono-tech flex items-center gap-2.5 rounded-full border px-4 py-2 text-xs tracking-wider shadow-2xl"
+          className="font-mono-tech flex items-center gap-2.5 rounded-full border px-4 py-2 text-xs font-medium shadow-xl"
           style={{
-            background: 'var(--surface-strong)',
-            borderColor: 'var(--gold)',
+            backgroundColor: 'var(--surface)',
+            borderColor: 'var(--accent)',
             color: 'var(--ink)',
-            backdropFilter: 'blur(14px)',
           }}
         >
           <span
             className="flex h-4 w-4 items-center justify-center rounded-full"
-            style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}
+            style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
           >
             <Check className="h-3 w-3" />
           </span>

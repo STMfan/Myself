@@ -23,10 +23,19 @@ const requiredFiles = [
   'THIRD-PARTY-LICENSES.txt',
   'art/sublunary-horizon.jpg',
   'art/server-monolith.jpg',
-  'art/ludography-motif.jpg',
   'art/astrolabe-emblem.jpg',
-  'art/astrolabe-parchment.jpg',
+  'art/astrolabe-silver.jpg',
   'art/syzygy-finale.jpg',
+  'media/char-wriothesley.webp',
+  'media/char-varka.webp',
+  'media/char-lycaon.webp',
+  'media/char-vyron.jpg',
+  'media/char-gizmo.jpg',
+  'media/game-phigros.webp',
+  'media/game-deltaforce.jpg',
+  'media/game-genshin.webp',
+  'media/game-zzz.webp',
+  'media/game-minecraft.jpg',
 ];
 
 for (const rel of requiredFiles) {
