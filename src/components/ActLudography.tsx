@@ -15,23 +15,20 @@ export function ActLudography({ locale, onCopy }: ActLudographyProps) {
   return (
     <section
       id="act-ludography"
-      className="relative z-20 mx-auto max-w-7xl px-5 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="act-section relative z-20 mx-auto max-w-7xl px-4 sm:px-10 lg:px-16"
     >
-      <div className="meridian-divider mb-16" />
+      <div className="meridian-divider mb-12 sm:mb-16" />
 
       {/* Section Title + Phigros-Inspired Dynamic Judgment Line Strip */}
       <div className="sda-reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-3xl">
-          <p className="font-mono-tech mb-4 text-xs tracking-[0.22em]" style={{ color: 'var(--gold)' }}>
+          <p className="font-mono-tech mb-3.5 text-[11px] tracking-[0.22em] sm:text-xs" style={{ color: 'var(--gold)' }}>
             {ludography.eyebrow[locale]}
           </p>
-          <h2
-            className="font-display font-medium leading-[1.1]"
-            style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.8rem)' }}
-          >
+          <h2 className="font-display text-act-title font-medium">
             {ludography.title[locale]}
           </h2>
-          <p className="mt-5 text-base leading-relaxed sm:text-lg" style={{ color: 'var(--ink-muted)' }}>
+          <p className="text-lead-fluid mt-4 leading-relaxed sm:mt-5" style={{ color: 'var(--ink-muted)' }}>
             {ludography.subtitle[locale]}
           </p>
         </div>
@@ -243,22 +240,21 @@ export function ActLudography({ locale, onCopy }: ActLudographyProps) {
             {/* Active Character Illuminated Dossier */}
             <div className="lg:col-span-7">
               <div
-                className="rounded-2xl border p-6 sm:p-8"
+                className="rounded-2xl border p-5 sm:p-8"
                 style={{
                   borderColor: 'var(--line-strong)',
                   background: 'var(--surface-strong)',
-                  backdropFilter: 'blur(18px)',
                 }}
               >
                 <div className="flex items-center justify-between gap-4">
                   <span
-                    className="font-mono-tech rounded-full border px-3 py-1 text-[10px] tracking-[0.2em]"
+                    className="font-mono-tech rounded-full border px-3 py-1 text-[10px] tracking-[0.18em]"
                     style={{ borderColor: activeChar.accent, color: activeChar.accent }}
                   >
                     {activeChar.archetype[locale]}
                   </span>
                   <span
-                    className="font-display text-4xl leading-none"
+                    className="font-display text-3xl leading-none sm:text-4xl"
                     style={{ color: activeChar.accent }}
                     aria-hidden="true"
                   >
@@ -266,23 +262,23 @@ export function ActLudography({ locale, onCopy }: ActLudographyProps) {
                   </span>
                 </div>
 
-                <div className="mt-6">
-                  <div className="font-display text-4xl font-semibold sm:text-5xl">
+                <div className="mt-5 sm:mt-6">
+                  <div className="font-display text-char-title font-semibold">
                     {locale === 'zh' ? activeChar.zhName : activeChar.enName}
                   </div>
                   <div
-                    className="font-display mt-1 text-xl italic sm:text-2xl"
+                    className="font-display text-hero-echo mt-1 italic"
                     style={{ color: 'var(--gold)' }}
                   >
                     {locale === 'zh' ? activeChar.enName : activeChar.zhName}
                   </div>
                 </div>
 
-                <p className="font-mono-tech mt-4 text-xs tracking-wider" style={{ color: 'var(--ink-faint)' }}>
+                <p className="font-mono-tech mt-3.5 text-xs tracking-wider" style={{ color: 'var(--ink-faint)' }}>
                   {activeChar.source[locale]}
                 </p>
 
-                <p className="mt-5 text-base leading-relaxed sm:text-lg" style={{ color: 'var(--ink-muted)' }}>
+                <p className="text-body-fluid mt-4 leading-relaxed sm:mt-5" style={{ color: 'var(--ink-muted)' }}>
                   {activeChar.epithet[locale]}
                 </p>
               </div>

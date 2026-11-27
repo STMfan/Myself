@@ -11,18 +11,15 @@ export function ActFrequencyArchive({ locale }: ActFrequencyArchiveProps) {
   return (
     <section
       id="act-archive"
-      className="relative z-20 mx-auto max-w-7xl px-5 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="act-section relative z-20 mx-auto max-w-7xl px-4 sm:px-10 lg:px-16"
     >
-      <div className="meridian-divider mb-16" />
+      <div className="meridian-divider mb-12 sm:mb-16" />
 
       <div className="sda-reveal max-w-3xl">
-        <p className="font-mono-tech mb-4 text-xs tracking-[0.22em]" style={{ color: 'var(--gold)' }}>
+        <p className="font-mono-tech mb-3.5 text-[11px] tracking-[0.22em] sm:text-xs" style={{ color: 'var(--gold)' }}>
           {archive.eyebrow[locale]}
         </p>
-        <h2
-          className="font-display font-medium leading-[1.1]"
-          style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.8rem)' }}
-        >
+        <h2 className="font-display text-act-title font-medium">
           {archive.title[locale]}
         </h2>
       </div>

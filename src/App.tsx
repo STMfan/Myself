@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { LunarAstrolabeCanvas } from './components/LunarAstrolabeCanvas';
+import { ObservatoryBackdrop } from './components/ObservatoryBackdrop';
 import { OpticalRail } from './components/OpticalRail';
 import { MagneticCursor } from './components/MagneticCursor';
 import { ToastHud } from './components/ToastHud';
@@ -15,14 +15,13 @@ import { useLocale } from './hooks/useLocale';
 import { useScrollProgress } from './hooks/useScrollProgress';
 
 export function App() {
-  const { resolvedTheme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
   const { locale, toggleLocale } = useLocale();
   const [motionPaused, setMotionPaused] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
-  const { progress, activeActIndex, progressRef, velocityRef, scrollToAct } =
-    useScrollProgress(motionPaused);
+  const { activeActIndex, subscribeProgress, scrollToAct } = useScrollProgress();
 
   useEffect(() => {
     if (motionPaused) {
@@ -32,20 +31,6 @@ export function App() {
     }
   }, [motionPaused]);
 
-  // Global spotlight coordinate tracker for .observatory-card surfaces
-  useEffect(() => {
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      const card = (e.target as HTMLElement | null)?.closest<HTMLElement>('.observatory-card');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
-    };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onPointerMove);
-  }, []);
-
   const handleCopy = useCallback(
     async (text: string, label: string) => {
       try {
@@ -54,9 +39,7 @@ export function App() {
           locale === 'zh' ? `已复制 ${label}：${text}` : `Copied ${label}: ${text}`,
         );
       } catch {
-        setToast(
-          locale === 'zh' ? `${label}：${text}` : `${label}: ${text}`,
-        );
+        setToast(locale === 'zh' ? `${label}：${text}` : `${label}: ${text}`);
       }
       if (toastTimerRef.current) {
         window.clearTimeout(toastTimerRef.current);
@@ -70,18 +53,13 @@ export function App() {
 
   return (
     <div className="relative min-h-screen">
-      {/* Subtle Tactile Film Grain Overlay */}
-      <div className="film-grain" aria-hidden="true" />
-
-      {/* Persistent Single-Take Morphing Celestial Astrolabe Canvas */}
-      <LunarAstrolabeCanvas
-        progressRef={progressRef}
-        velocityRef={velocityRef}
-        theme={resolvedTheme}
+      {/* Persistent High-FPS Pre-Rendered Astrolabe & Celestial Graticule */}
+      <ObservatoryBackdrop
+        subscribeProgress={subscribeProgress}
         motionPaused={motionPaused}
       />
 
-      {/* Precision Magnetic Crosshair Cursor (Desktop fine pointer only) */}
+      {/* Demand-Driven Precision Reticle Cursor (0% idle CPU) */}
       <MagneticCursor motionPaused={motionPaused} />
 
       {/* Persistent Top Vernier Observatory Navigation Rail */}
@@ -92,7 +70,7 @@ export function App() {
         motionPaused={motionPaused}
         onToggleMotion={() => setMotionPaused((prev) => !prev)}
         activeActIndex={activeActIndex}
-        progress={progress}
+        subscribeProgress={subscribeProgress}
         onJumpAct={scrollToAct}
       />
 

@@ -13,39 +13,36 @@ export function ActIdentity({ locale, onCopy }: ActIdentityProps) {
   return (
     <section
       id="act-identity"
-      className="relative z-20 mx-auto max-w-7xl px-5 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="act-section relative z-20 mx-auto max-w-7xl px-4 sm:px-10 lg:px-16"
     >
-      <div className="meridian-divider mb-16" />
+      <div className="meridian-divider mb-12 sm:mb-16" />
 
-      <div className="sda-reveal grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+      <div className="sda-reveal grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
         {/* Left Editorial Manifesto */}
         <div className="lg:col-span-7">
           <p
-            className="font-mono-tech mb-4 text-xs tracking-[0.22em]"
+            className="font-mono-tech mb-3.5 text-[11px] tracking-[0.22em] sm:text-xs"
             style={{ color: 'var(--gold)' }}
           >
             {identity.eyebrow[locale]}
           </p>
 
-          <h2
-            className="font-display font-medium leading-[1.12]"
-            style={{ fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)' }}
-          >
+          <h2 className="font-display text-act-title font-medium">
             {identity.title[locale]}
           </h2>
 
-          <div className="mt-8 space-y-5 text-base leading-[1.85] sm:text-[17px]" style={{ color: 'var(--ink-muted)' }}>
+          <div className="text-body-fluid mt-6 space-y-4 leading-[1.85] sm:mt-8 sm:space-y-5" style={{ color: 'var(--ink-muted)' }}>
             <p>{identity.bioPrimary[locale]}</p>
             <p>{identity.bioSecondary[locale]}</p>
           </div>
 
           {/* Poetic Sublunary Pull Quote */}
           <blockquote
-            className="mt-9 border-l-2 pl-6"
+            className="mt-7 border-l-2 pl-5 sm:mt-9 sm:pl-6"
             style={{ borderColor: 'var(--gold)' }}
           >
             <p
-              className="font-display text-xl italic leading-relaxed sm:text-2xl"
+              className="font-display text-quote-fluid italic leading-relaxed"
               style={{ color: 'var(--ink)' }}
             >
               {identity.quote[locale]}

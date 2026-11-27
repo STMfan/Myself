@@ -59,6 +59,9 @@ export const ASSETS = {
   heroHorizon: '/art/sublunary-horizon.jpg',
   serverMonolith: '/art/server-monolith.jpg',
   ludographyMotif: '/art/ludography-motif.jpg',
+  astrolabeDark: '/art/astrolabe-emblem.jpg',
+  astrolabeLight: '/art/astrolabe-parchment.jpg',
+  syzygyFinale: '/art/syzygy-finale.jpg',
 } as const;
 
 export const LINKS = {

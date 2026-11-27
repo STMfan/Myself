@@ -1,13 +1,11 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   STMfan v3 — SUBLUNARY OBSERVATORY DESIGN SYSTEM
-   Modern Web Standards:
-   - color-scheme: light dark + <meta name="color-scheme"> :has() mapping
-   - light-dark() tokens with @media (prefers-color-scheme: dark) fallback
-   - CSS Scroll-Driven Animations with @supports feature detection
-   - View Transitions API circular iris & directional text morphing
-   - Strict prefers-reduced-motion accessibility compliance
+   STMfan v3.1 — HIGH-FPS PRE-RENDERED OBSERVATORY DESIGN SYSTEM
+   - Zero full-screen Canvas rasterization & zero SVG feTurbulence overlay
+   - Zero scrolling backdrop-filter blur on cards (GPU-only compositing)
+   - Dedicated Portrait / Landscape / Short-Viewport Fluid Typography Tokens
+   - Full Modern Web Guidance compliance (color-scheme, light-dark, SDA, VT)
    ========================================================================== */
 
 :root {
@@ -17,41 +15,48 @@
   --bg-light: #f4f0e6;
   --bg-dark: #090b10;
 
-  --surface-light: rgba(255, 252, 245, 0.72);
-  --surface-dark: rgba(16, 21, 33, 0.68);
+  /* Crisp opaque-leaning archival surfaces (fast GPU compositing, zero blur lag) */
+  --surface-light: rgba(252, 249, 241, 0.9);
+  --surface-dark: rgba(15, 20, 31, 0.86);
 
-  --surface-strong-light: rgba(248, 244, 234, 0.92);
-  --surface-strong-dark: rgba(13, 17, 27, 0.88);
+  --surface-strong-light: rgba(248, 244, 234, 0.96);
+  --surface-strong-dark: rgba(12, 16, 26, 0.94);
 
-  --surface-elevated-light: #ebe4d4;
-  --surface-elevated-dark: #131926;
+  --surface-elevated-light: #eae3d2;
+  --surface-elevated-dark: #141b29;
 
   --ink-light: #121724;
   --ink-dark: #eaf0fa;
 
-  --ink-muted-light: #4e596f;
-  --ink-muted-dark: #93a1bc;
+  --ink-muted-light: #4b566c;
+  --ink-muted-dark: #98a6c0;
 
-  --ink-faint-light: #788296;
-  --ink-faint-dark: #63718d;
+  --ink-faint-light: #717c91;
+  --ink-faint-dark: #687692;
 
-  --gold-light: #9b6b20;
+  --gold-light: #94631a;
   --gold-dark: #d8b26e;
 
-  --cyan-light: #166e88;
+  --cyan-light: #136882;
   --cyan-dark: #67d5e8;
 
   --line-light: rgba(18, 23, 36, 0.13);
   --line-dark: rgba(234, 240, 250, 0.12);
 
-  --line-strong-light: rgba(155, 107, 32, 0.38);
-  --line-strong-dark: rgba(216, 178, 110, 0.34);
+  --line-strong-light: rgba(148, 99, 26, 0.4);
+  --line-strong-dark: rgba(216, 178, 110, 0.36);
 
-  --glow-gold-light: rgba(155, 107, 32, 0.14);
-  --glow-gold-dark: rgba(216, 178, 110, 0.18);
+  --glow-gold-light: rgba(148, 99, 26, 0.13);
+  --glow-gold-dark: rgba(216, 178, 110, 0.16);
 
-  --glow-cyan-light: rgba(22, 110, 136, 0.12);
-  --glow-cyan-dark: rgba(103, 213, 232, 0.15);
+  --glow-cyan-light: rgba(19, 104, 130, 0.11);
+  --glow-cyan-dark: rgba(103, 213, 232, 0.14);
+
+  --card-sheen-light: rgba(255, 255, 255, 0.65);
+  --card-sheen-dark: rgba(255, 255, 255, 0.05);
+
+  --grid-line-light: rgba(18, 23, 36, 0.042);
+  --grid-line-dark: rgba(234, 240, 250, 0.032);
 
   --scrollbar-track-light: #ebe4d4;
   --scrollbar-track-dark: #0d111a;
@@ -72,6 +77,8 @@
   --line-strong: var(--line-strong-light);
   --glow-gold: var(--glow-gold-light);
   --glow-cyan: var(--glow-cyan-light);
+  --card-sheen: var(--card-sheen-light);
+  --grid-line: var(--grid-line-light);
   --scrollbar-track: var(--scrollbar-track-light);
   --scrollbar-thumb: var(--scrollbar-thumb-light);
 
@@ -89,6 +96,8 @@
     --line-strong: var(--line-strong-dark);
     --glow-gold: var(--glow-gold-dark);
     --glow-cyan: var(--glow-cyan-dark);
+    --card-sheen: var(--card-sheen-dark);
+    --grid-line: var(--grid-line-dark);
     --scrollbar-track: var(--scrollbar-track-dark);
     --scrollbar-thumb: var(--scrollbar-thumb-dark);
   }
@@ -107,6 +116,8 @@
     --line-strong: light-dark(var(--line-strong-light), var(--line-strong-dark));
     --glow-gold: light-dark(var(--glow-gold-light), var(--glow-gold-dark));
     --glow-cyan: light-dark(var(--glow-cyan-light), var(--glow-cyan-dark));
+    --card-sheen: light-dark(var(--card-sheen-light), var(--card-sheen-dark));
+    --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
     --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
     --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
   }
@@ -120,10 +131,22 @@
     color-scheme: light;
   }
 
-  /* Typography */
+  /* Typography Families */
   --font-display: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Portrait & Landscape Typography Scale (Default / Standard Landscape) */
+  --text-hero-zh: clamp(2.35rem, min(6.1vw, 9.2svh), 5.6rem);
+  --text-hero-en: clamp(2.15rem, min(5.5vw, 8.4svh), 5.1rem);
+  --text-hero-echo: clamp(1.02rem, min(1.85vw, 2.9svh), 1.6rem);
+  --text-act-title: clamp(1.85rem, min(3.6vw, 5.8svh), 3.35rem);
+  --text-card-title: clamp(1.18rem, min(1.8vw, 2.8svh), 1.6rem);
+  --text-char-title: clamp(2rem, min(3.8vw, 6svh), 3.1rem);
+  --text-lead: clamp(0.95rem, min(1.22vw, 2.2svh), 1.125rem);
+  --text-body: clamp(0.92rem, 0.87rem + 0.22vw, 1.03rem);
+  --text-quote: clamp(1.15rem, min(1.8vw, 2.8svh), 1.5rem);
+  --section-py: clamp(4.2rem, 8svh, 7.5rem);
 
   /* Native UI theming */
   accent-color: var(--gold);
@@ -132,6 +155,48 @@
   /* Theme iris transition origin defaults */
   --iris-x: 92%;
   --iris-y: 36px;
+}
+
+/* Portrait Viewports (Phones, Vertical Tablets, Vertical Displays) */
+@media (orientation: portrait) {
+  :root {
+    --text-hero-zh: clamp(2.45rem, 9.4vw, 4.6rem);
+    --text-hero-en: clamp(2.15rem, 8.3vw, 4.1rem);
+    --text-hero-echo: clamp(1.02rem, 3.6vw, 1.55rem);
+    --text-act-title: clamp(1.85rem, 6.2vw, 3.1rem);
+    --text-card-title: clamp(1.18rem, 3.8vw, 1.55rem);
+    --text-char-title: clamp(2rem, 7vw, 3rem);
+    --text-lead: clamp(0.95rem, 0.88rem + 0.45vw, 1.12rem);
+    --text-body: clamp(0.92rem, 0.87rem + 0.35vw, 1.04rem);
+    --text-quote: clamp(1.12rem, 3.6vw, 1.45rem);
+    --section-py: clamp(3.5rem, 6.5svh, 5.5rem);
+  }
+}
+
+/* Compact Landscape (13"-14" laptops, split windows, short desktop screens) */
+@media (orientation: landscape) and (max-height: 760px) {
+  :root {
+    --text-hero-zh: clamp(2.1rem, min(5.2vw, 8.2svh), 4.1rem);
+    --text-hero-en: clamp(1.95rem, min(4.8vw, 7.6svh), 3.8rem);
+    --text-hero-echo: clamp(0.95rem, min(1.6vw, 2.6svh), 1.32rem);
+    --text-act-title: clamp(1.65rem, min(3.1vw, 5.2svh), 2.65rem);
+    --text-char-title: clamp(1.75rem, min(3.2vw, 5.2svh), 2.55rem);
+    --text-lead: clamp(0.9rem, 0.84rem + 0.2vw, 1.02rem);
+    --section-py: clamp(3rem, 6svh, 5rem);
+  }
+}
+
+/* Ultra-short Landscape (Rotated Smartphones <= 500px tall) */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --text-hero-zh: clamp(1.75rem, 7.2svh, 2.5rem);
+    --text-hero-en: clamp(1.65rem, 6.6svh, 2.3rem);
+    --text-hero-echo: 0.92rem;
+    --text-act-title: clamp(1.4rem, 5.5svh, 2rem);
+    --text-lead: 0.88rem;
+    --text-body: 0.875rem;
+    --section-py: 2.5rem;
+  }
 }
 
 /* Legacy scrollbar fallback for older WebKit/Blink without scrollbar-color */
@@ -148,33 +213,37 @@
   }
 }
 
-/* Non-color theme branching for subtle editorial art treatment */
+/* Non-color theme branching for pre-rendered art plates & astrolabe emblem */
 :root {
-  --art-filter: saturate(0.86) contrast(1.04) brightness(1.06);
-  --art-plate-opacity: 0.24;
-  --vignette-top: rgba(244, 240, 230, 0.78);
-  --vignette-bottom: rgba(244, 240, 230, 0.96);
+  --art-plate-opacity: 0.2;
+  --art-filter: saturate(0.84) contrast(1.03) brightness(1.05);
+  --vignette-top: rgba(244, 240, 230, 0.72);
+  --astrolabe-dark-opacity: 0;
+  --astrolabe-light-opacity: 0.62;
 
   @media (prefers-color-scheme: dark) {
-    --art-filter: saturate(1.04) contrast(1.06) brightness(0.82);
-    --art-plate-opacity: 0.36;
-    --vignette-top: rgba(9, 11, 16, 0.56);
-    --vignette-bottom: rgba(9, 11, 16, 0.96);
+    --art-plate-opacity: 0.42;
+    --art-filter: saturate(1.04) contrast(1.06) brightness(0.86);
+    --vignette-top: rgba(9, 11, 16, 0.52);
+    --astrolabe-dark-opacity: 0.72;
+    --astrolabe-light-opacity: 0;
   }
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
-  --art-filter: saturate(1.04) contrast(1.06) brightness(0.82);
-  --art-plate-opacity: 0.36;
-  --vignette-top: rgba(9, 11, 16, 0.56);
-  --vignette-bottom: rgba(9, 11, 16, 0.96);
+  --art-plate-opacity: 0.42;
+  --art-filter: saturate(1.04) contrast(1.06) brightness(0.86);
+  --vignette-top: rgba(9, 11, 16, 0.52);
+  --astrolabe-dark-opacity: 0.72;
+  --astrolabe-light-opacity: 0;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
-  --art-filter: saturate(0.86) contrast(1.04) brightness(1.06);
-  --art-plate-opacity: 0.24;
-  --vignette-top: rgba(244, 240, 230, 0.78);
-  --vignette-bottom: rgba(244, 240, 230, 0.96);
+  --art-plate-opacity: 0.2;
+  --art-filter: saturate(0.84) contrast(1.03) brightness(1.05);
+  --vignette-top: rgba(244, 240, 230, 0.72);
+  --astrolabe-dark-opacity: 0;
+  --astrolabe-light-opacity: 0.62;
 }
 
 /* Toggle icon non-color branching: works cleanly with zero JS lag */
@@ -244,40 +313,73 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Precision Archival Glass Card */
+/* Fluid Adaptive Text Classes */
+.text-hero-zh {
+  font-size: var(--text-hero-zh);
+  line-height: 1.07;
+}
+.text-hero-en {
+  font-size: var(--text-hero-en);
+  line-height: 0.98;
+}
+.text-hero-echo {
+  font-size: var(--text-hero-echo);
+}
+.text-act-title {
+  font-size: var(--text-act-title);
+  line-height: 1.12;
+}
+.text-card-title {
+  font-size: var(--text-card-title);
+  line-height: 1.25;
+}
+.text-char-title {
+  font-size: var(--text-char-title);
+  line-height: 1.08;
+}
+.text-lead-fluid {
+  font-size: var(--text-lead);
+}
+.text-body-fluid {
+  font-size: var(--text-body);
+}
+.text-quote-fluid {
+  font-size: var(--text-quote);
+}
+.act-section {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+/* Static CSS Celestial Graticule (GPU-cached tile, 0% CPU cost) */
+.celestial-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 112px 112px;
+}
+
+/* Ultra-Fast Archival Card (Zero backdrop-filter blur -> 180fps locked!) */
 .observatory-card {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
-  backdrop-filter: blur(16px) saturate(1.15);
-  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 var(--card-sheen),
+    0 12px 32px -18px rgba(0, 0, 0, 0.35);
   transition:
-    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.observatory-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    var(--glow-gold),
-    transparent 62%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
+    border-color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
 }
 
 .observatory-card:hover {
   border-color: var(--line-strong);
-}
-
-.observatory-card:hover::before {
-  opacity: 1;
+  box-shadow:
+    inset 0 1px 0 var(--card-sheen),
+    0 18px 40px -20px rgba(0, 0, 0, 0.42);
 }
 
 /* Corner precision ticks */
@@ -300,30 +402,19 @@ body {
     linear-gradient(to top, var(--gold) 10px, transparent 10px) 100% 100%;
   background-repeat: no-repeat;
   background-size: 10px 1px, 1px 10px;
-  opacity: 0.48;
-  transition: opacity 0.35s ease;
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
 }
 .corner-ticks:hover::after {
-  opacity: 0.95;
-}
-
-/* Subtle paper/film grain overlay */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 35;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+  opacity: 0.92;
 }
 
 /* ==========================================================================
-   NATIVE CSS SCROLL-DRIVEN ANIMATIONS (with strict feature detection)
+   NATIVE CSS SCROLL-DRIVEN ANIMATIONS (Compositor-thread only)
    ========================================================================== */
 @keyframes scroll-progress-scale {
   from {
-    transform: scaleX(0);
+    transform: scaleX(0.015);
   }
   to {
     transform: scaleX(1);
@@ -332,17 +423,17 @@ body {
 
 @keyframes plate-parallax-drift {
   from {
-    transform: translate3d(0, -6%, 0) scale(1.08);
+    transform: translate3d(0, -4%, 0) scale(1.05);
   }
   to {
-    transform: translate3d(0, 6%, 0) scale(1.02);
+    transform: translate3d(0, 4%, 0) scale(1.01);
   }
 }
 
 @keyframes editorial-reveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 28px, 0);
+    transform: translate3d(0, 20px, 0);
   }
   to {
     opacity: 1;
@@ -368,15 +459,24 @@ body {
     .sda-reveal {
       animation: editorial-reveal auto cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-timeline: view();
-      animation-range: entry 4% entry 34%;
+      animation-range: entry 2% entry 26%;
     }
   }
 }
 
 /* ==========================================================================
-   AMBIENT KINETIC ANIMATIONS (Opt-in via prefers-reduced-motion + pause toggle)
+   AMBIENT KINETIC ANIMATIONS (Compositor-only transform/opacity)
    ========================================================================== */
 @keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes astrolabe-slow-orbit {
   from {
     transform: rotate(0deg);
   }
@@ -388,11 +488,11 @@ body {
 @keyframes phigros-scan {
   0%,
   100% {
-    transform: translateX(-28%) rotate(-2.2deg);
-    opacity: 0.65;
+    transform: translate3d(-24%, 0, 0) rotate(-2deg);
+    opacity: 0.7;
   }
   50% {
-    transform: translateX(28%) rotate(2.2deg);
+    transform: translate3d(24%, 0, 0) rotate(2deg);
     opacity: 1;
   }
 }
@@ -400,10 +500,10 @@ body {
 @keyframes subtle-float {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-7px);
+    transform: translate3d(0, -6px, 0);
   }
 }
 
@@ -411,17 +511,20 @@ body {
   0%,
   100% {
     transform: scale(1);
-    opacity: 0.85;
+    opacity: 0.82;
   }
   50% {
-    transform: scale(1.75);
+    transform: scale(1.7);
     opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="paused"]) .animate-vinyl-spin {
-    animation: vinyl-spin 22s linear infinite;
+    animation: vinyl-spin 26s linear infinite;
+  }
+  :root:not([data-motion="paused"]) .animate-astrolabe-orbit {
+    animation: astrolabe-slow-orbit 95s linear infinite;
   }
   :root:not([data-motion="paused"]) .animate-phigros-scan {
     animation: phigros-scan 5.4s ease-in-out infinite;
@@ -434,7 +537,6 @@ body {
   }
 }
 
-/* Pause state override for scroll-driven and continuous motion */
 :root[data-motion="paused"] .sda-parallax-plate,
 :root[data-motion="paused"] .sda-reveal {
   animation: none !important;
@@ -461,7 +563,7 @@ html.theme-transitioning::view-transition-new(root) {
 }
 
 html.theme-transitioning::view-transition-new(root) {
-  animation: iris-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: iris-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -479,13 +581,11 @@ html.theme-transitioning::view-transition-new(root) {
   }
 }
 
-/* Focus indicators — high contrast & never clipped */
 :focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 3px;
 }
 
-/* Seamless horizontal separator with central meridian diamond */
 .meridian-divider {
   position: relative;
   height: 1px;

@@ -24,6 +24,9 @@ const requiredFiles = [
   'art/sublunary-horizon.jpg',
   'art/server-monolith.jpg',
   'art/ludography-motif.jpg',
+  'art/astrolabe-emblem.jpg',
+  'art/astrolabe-parchment.jpg',
+  'art/syzygy-finale.jpg',
 ];
 
 for (const rel of requiredFiles) {

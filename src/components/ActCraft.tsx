@@ -21,33 +21,31 @@ export function ActCraft({ locale }: ActCraftProps) {
   return (
     <section
       id="act-craft"
-      className="relative z-20 mx-auto max-w-7xl px-5 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="act-section relative z-20 mx-auto max-w-7xl px-4 sm:px-10 lg:px-16"
     >
-      <div className="meridian-divider mb-16" />
+      <div className="meridian-divider mb-12 sm:mb-16" />
 
       {/* Section Header */}
       <div className="sda-reveal max-w-3xl">
-        <p className="font-mono-tech mb-4 text-xs tracking-[0.22em]" style={{ color: 'var(--gold)' }}>
+        <p className="font-mono-tech mb-3.5 text-[11px] tracking-[0.22em] sm:text-xs" style={{ color: 'var(--gold)' }}>
           {craft.eyebrow[locale]}
         </p>
-        <h2
-          className="font-display font-medium leading-[1.1]"
-          style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.8rem)' }}
-        >
+        <h2 className="font-display text-act-title font-medium">
           {craft.title[locale]}
         </h2>
-        <p className="mt-5 text-base leading-relaxed sm:text-lg" style={{ color: 'var(--ink-muted)' }}>
+        <p className="text-lead-fluid mt-4 leading-relaxed sm:mt-5" style={{ color: 'var(--ink-muted)' }}>
           {craft.subtitle[locale]}
         </p>
       </div>
 
       {/* Panoramic Editorial Visual Plate (Debian Server Monolith) */}
-      <div className="sda-reveal observatory-card corner-ticks relative mt-12 overflow-hidden rounded-3xl">
-        <div className="relative h-56 w-full overflow-hidden sm:h-72 lg:h-80">
+      <div className="sda-reveal observatory-card corner-ticks relative mt-10 overflow-hidden rounded-3xl sm:mt-12">
+        <div className="relative h-52 w-full overflow-hidden sm:h-72 lg:h-80">
           <img
             src={ASSETS.serverMonolith}
             alt="Debian server monolith editorial artwork"
             loading="lazy"
+            decoding="async"
             className="sda-parallax-plate h-full w-full object-cover object-center"
             style={{ filter: 'var(--art-filter)' }}
           />
@@ -58,21 +56,21 @@ export function ActCraft({ locale }: ActCraftProps) {
                 'linear-gradient(90deg, rgba(9,11,16,0.82) 0%, rgba(9,11,16,0.34) 55%, rgba(9,11,16,0.72) 100%)',
             }}
           />
-          <div className="absolute inset-0 flex flex-col justify-between p-6 text-[#eaf0fa] sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="font-mono-tech rounded-full border border-white/20 bg-black/40 px-3 py-1 text-[10px] tracking-[0.2em] text-[#d8b26e] backdrop-blur-md">
+          <div className="absolute inset-0 flex flex-col justify-between p-5 text-[#eaf0fa] sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono-tech rounded-full border border-white/20 bg-black/55 px-3 py-1 text-[10px] tracking-[0.18em] text-[#d8b26e]">
                 {craft.plateCaption[locale]}
               </span>
-              <span className="font-mono-tech text-[11px] tracking-[0.18em] text-[#67d5e8]">
+              <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#67d5e8] sm:text-[11px]">
                 {activeDomain.telemetry}
               </span>
             </div>
 
             <div className="max-w-xl">
-              <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/65">
+              <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/70 sm:text-[11px]">
                 {activeDomain.code} · {activeDomain.level[locale]}
               </div>
-              <div className="font-display mt-1 text-2xl font-medium sm:text-3xl">
+              <div className="font-display text-card-title mt-1 font-medium">
                 {activeDomain.title[locale]}
               </div>
             </div>

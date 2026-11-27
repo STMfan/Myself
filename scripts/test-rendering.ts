@@ -55,7 +55,14 @@ assert(SKILL_DOMAINS.length === 4, 'Expected 4 skill domains');
 assert(COMMISSION_TRACKS.length === 3, 'Expected 3 commission tracks');
 assert(ACTS.length === 7, 'Expected 7 single-take acts');
 
-for (const art of [ASSETS.heroHorizon, ASSETS.serverMonolith, ASSETS.ludographyMotif]) {
+for (const art of [
+  ASSETS.heroHorizon,
+  ASSETS.serverMonolith,
+  ASSETS.ludographyMotif,
+  ASSETS.astrolabeDark,
+  ASSETS.astrolabeLight,
+  ASSETS.syzygyFinale,
+]) {
   const absPath = join(root, 'public', art.replace(/^\//, ''));
   assert(existsSync(absPath), `Missing artwork asset: ${art}`);
 }

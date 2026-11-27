@@ -1,5 +1,5 @@
 import { ArrowUp, ArrowUpRight, Copy, Mail, MessageSquare, Tv, Code2 } from 'lucide-react';
-import { LINKS, PROFILE_COPY, type Locale } from '../data/profile';
+import { ASSETS, LINKS, PROFILE_COPY, type Locale } from '../data/profile';
 
 interface ActTransmissionProps {
   locale: Locale;
@@ -54,21 +54,41 @@ export function ActTransmission({ locale, onCopy, onBackToTop }: ActTransmission
   return (
     <footer
       id="act-transmission"
-      className="relative z-20 mx-auto max-w-7xl px-5 pb-16 pt-24 sm:px-10 sm:pt-32 lg:px-16"
+      className="act-section relative z-20 overflow-hidden px-4 pb-14 sm:px-10 lg:px-16"
     >
-      <div className="meridian-divider mb-16" />
+      {/* Pre-rendered Syzygy Conjunction & Acoustic Observatory Finale Plate */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-12 z-0 overflow-hidden"
+        style={{
+          maskImage: 'linear-gradient(180deg, transparent 0%, black 34%, black 100%)',
+          WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, black 34%, black 100%)',
+        }}
+      >
+        <img
+          src={ASSETS.syzygyFinale}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-center"
+          style={{
+            filter: 'var(--art-filter)',
+            opacity: 'var(--art-plate-opacity)',
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="meridian-divider mb-12 sm:mb-16" />
 
       <div className="sda-reveal mx-auto max-w-3xl text-center">
-        <p className="font-mono-tech mb-4 text-xs tracking-[0.24em]" style={{ color: 'var(--gold)' }}>
+        <p className="font-mono-tech mb-3.5 text-[11px] tracking-[0.24em] sm:text-xs" style={{ color: 'var(--gold)' }}>
           {transmission.eyebrow[locale]}
         </p>
-        <h2
-          className="font-display font-medium leading-[1.1]"
-          style={{ fontSize: 'clamp(2.2rem, 5vw, 4rem)' }}
-        >
+        <h2 className="font-display text-act-title font-medium">
           {transmission.title[locale]}
         </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
+        <p className="text-lead-fluid mx-auto mt-4 max-w-2xl leading-relaxed sm:mt-5" style={{ color: 'var(--ink-muted)' }}>
           {transmission.subtitle[locale]}
         </p>
       </div>
@@ -163,6 +183,7 @@ export function ActTransmission({ locale, onCopy, onBackToTop }: ActTransmission
           <ArrowUp className="h-3.5 w-3.5" />
           <span>{transmission.backToTop[locale]}</span>
         </button>
+      </div>
       </div>
     </footer>
   );
