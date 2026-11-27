@@ -26,10 +26,16 @@ export function ActCharacters({ locale }: ActCharactersProps) {
           </span>
         </div>
 
-        {/* Desktop / Landscape Interactive 5-Poster Spring Accordion */}
-        <div className="reveal-item mt-9 hidden h-[460px] gap-3 md:flex lg:h-[540px]" style={{ '--stagger': '80ms' } as CSSProperties}>
+        {/* Desktop / Landscape Interactive 5-Poster Accordion with Ratio-Aware Framing */}
+        <div
+          className="reveal-item mt-9 hidden h-[480px] gap-3 md:flex lg:h-[560px]"
+          style={{ '--stagger': '80ms' } as CSSProperties}
+        >
           {CHARACTERS.map((char) => {
             const isActive = char.id === activeId;
+            const useContain = Boolean(char.isCutout && isActive);
+            const activeScale = char.expandedScale ?? 1.02;
+
             return (
               <button
                 key={char.id}
@@ -43,7 +49,7 @@ export function ActCharacters({ locale }: ActCharactersProps) {
                   flexGrow: isActive ? 3.1 : 1,
                   flexBasis: 0,
                   borderColor: isActive ? 'var(--accent)' : 'var(--line)',
-                  backgroundColor: char.isCutout ? '#121824' : '#0b0e15',
+                  backgroundColor: char.isCutout ? '#131926' : '#0b0e15',
                 }}
               >
                 <img
@@ -52,14 +58,18 @@ export function ActCharacters({ locale }: ActCharactersProps) {
                   loading="lazy"
                   decoding="async"
                   className={
-                    char.isCutout
-                      ? 'h-full w-full object-contain object-top pt-3'
+                    useContain
+                      ? 'h-full w-full object-contain object-top pt-2'
                       : 'h-full w-full object-cover'
                   }
                   style={{
-                    objectPosition: char.objectPosition,
-                    transform: isActive ? 'scale(1.03)' : 'scale(1.08)',
-                    filter: isActive ? 'saturate(1.04) brightness(1)' : 'saturate(0.72) brightness(0.76)',
+                    objectPosition: isActive
+                      ? char.objectPosition
+                      : (char.collapsedPosition ?? char.objectPosition),
+                    transform: useContain
+                      ? 'scale(1)'
+                      : `scale(${isActive ? activeScale : 1.04})`,
+                    filter: isActive ? 'saturate(1.04) brightness(1)' : 'saturate(0.76) brightness(0.8)',
                   }}
                 />
 
@@ -68,7 +78,7 @@ export function ActCharacters({ locale }: ActCharactersProps) {
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      'linear-gradient(180deg, transparent 48%, rgba(10,13,19,0.55) 72%, rgba(10,13,19,0.95) 100%)',
+                      'linear-gradient(180deg, transparent 54%, rgba(10,13,19,0.52) 76%, rgba(10,13,19,0.94) 100%)',
                   }}
                 />
 
@@ -109,10 +119,10 @@ export function ActCharacters({ locale }: ActCharactersProps) {
         {/* Mobile / Portrait Featured Portrait + 5 Thumbnails */}
         <div className="reveal-item mt-8 space-y-4 md:hidden">
           <div
-            className="relative h-[420px] overflow-hidden rounded-2xl border"
+            className="relative aspect-[3/4] max-h-[480px] w-full overflow-hidden rounded-2xl border"
             style={{
               borderColor: 'var(--line)',
-              backgroundColor: activeChar.isCutout ? '#121824' : '#0b0e15',
+              backgroundColor: activeChar.isCutout ? '#131926' : '#0b0e15',
             }}
           >
             <img
@@ -122,7 +132,7 @@ export function ActCharacters({ locale }: ActCharactersProps) {
               decoding="async"
               className={
                 activeChar.isCutout
-                  ? 'h-full w-full object-contain object-top pt-3'
+                  ? 'h-full w-full object-contain object-top pt-2'
                   : 'h-full w-full object-cover'
               }
               style={{ objectPosition: activeChar.objectPosition }}
@@ -131,7 +141,7 @@ export function ActCharacters({ locale }: ActCharactersProps) {
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, transparent 52%, rgba(10,13,19,0.92) 100%)',
+                  'linear-gradient(180deg, transparent 58%, rgba(10,13,19,0.92) 100%)',
               }}
             />
             <div className="absolute inset-x-0 bottom-0 p-5">
@@ -156,7 +166,7 @@ export function ActCharacters({ locale }: ActCharactersProps) {
                   className="spring-btn relative aspect-[3/4] overflow-hidden rounded-xl border"
                   style={{
                     borderColor: isActive ? 'var(--accent)' : 'var(--line)',
-                    backgroundColor: char.isCutout ? '#121824' : '#0b0e15',
+                    backgroundColor: char.isCutout ? '#131926' : '#0b0e15',
                   }}
                 >
                   <img
@@ -165,7 +175,7 @@ export function ActCharacters({ locale }: ActCharactersProps) {
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover"
-                    style={{ objectPosition: char.objectPosition }}
+                    style={{ objectPosition: char.collapsedPosition ?? char.objectPosition }}
                   />
                 </button>
               );

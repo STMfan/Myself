@@ -20,7 +20,10 @@ export interface GameEntry {
   copyNote?: BilingualText;
   url: string;
   image: string;
-  objectPosition?: string;
+  objectPosition: string;
+  imgClassName?: string;
+  gridSpanClass: string;
+  aspectClass: string;
 }
 
 export interface CharacterEntry {
@@ -30,6 +33,8 @@ export interface CharacterEntry {
   game: BilingualText;
   image: string;
   objectPosition: string;
+  collapsedPosition?: string;
+  expandedScale?: number;
   isCutout?: boolean;
 }
 
@@ -43,6 +48,8 @@ export const ASSETS = {
   astrolabeDark: '/art/astrolabe-emblem.jpg',
   astrolabeLight: '/art/astrolabe-silver.jpg',
   syzygyFinale: '/art/syzygy-finale.jpg',
+  synaxisAsk: '/media/synaxis-ask.png',
+  synaxisDerivative: '/media/synaxis-derivative.png',
 } as const;
 
 export const LINKS = {
@@ -53,12 +60,14 @@ export const LINKS = {
   qq: '3626599388',
   playlist: 'https://space.bilibili.com/625979245/favlist?fid=4151524245',
   maibotDocs: 'https://docs.mai-mai.org/',
+  synaxisBackend: 'https://github.com/STMfan/Synaxis-backend',
+  synaxisFrontend: 'https://github.com/STMfan/Synaxis-frontend',
 } as const;
 
 export const CHAPTERS = [
   { id: 'ch-hero', label: { zh: '序', en: 'Intro' } },
   { id: 'ch-about', label: { zh: '关于', en: 'About' } },
-  { id: 'ch-work', label: { zh: '委托', en: 'Work' } },
+  { id: 'ch-work', label: { zh: '开源与委托', en: 'Work' } },
   { id: 'ch-games', label: { zh: '游戏', en: 'Games' } },
   { id: 'ch-characters', label: { zh: '角色', en: 'Favorites' } },
   { id: 'ch-music', label: { zh: '歌单', en: 'Music' } },
@@ -91,19 +100,25 @@ export const COPY = {
     skillsHeading: { zh: '技术栈', en: 'Craft' },
   },
   work: {
-    heading: { zh: '委托与开源', en: 'Commissions & Open Source' },
+    heading: { zh: '开源贡献与委托', en: 'Open Source & Commissions' },
+    ossHeading: { zh: '开源贡献', en: 'Open Source' },
+    ossNote: { zh: '会对感兴趣的开源项目无偿提供帮助。', en: 'Happy to contribute pro bono to open-source projects I care about.' },
+    synaxisDesc: {
+      zh: '面向高中学习的多学科 AI 教学系统——Python / FastAPI 持久化 SSE 与工具链后端，搭配 Preact / TypeScript / Tauri 跨端客户端。',
+      en: 'Multi-subject AI tutoring suite for high school learning — FastAPI persistent SSE & tool backend paired with a Preact/TypeScript/Tauri cross-platform client.',
+    },
+    synaxisBackendBtn: { zh: 'Backend 仓库', en: 'Backend Repo' },
+    synaxisFrontendBtn: { zh: 'Frontend 仓库', en: 'Frontend Repo' },
+    maibotRole: { zh: '曾为 MaiBot 的文档及社区作出贡献。', en: 'Contributed to MaiBot documentation and community.' },
+    maibotCta: { zh: '查看文档', en: 'Docs' },
     paidTitle: { zh: '有偿委托（偏小型）', en: 'Paid Commissions (Small-Scale)' },
     paidItems: [
       { zh: '后端开发（Python / FastAPI）', en: 'Backend Development (Python / FastAPI)' },
       { zh: '长期服务器运维（Debian 部署与维护）', en: 'Long-Term Server Operations (Debian)' },
       { zh: '全栈 Vibe Coding 与 Prompt Engineering', en: 'Full-Stack Vibe Coding & Prompt Engineering' },
     ],
-    paidNote: { zh: '具体需求与细节欢迎通过底部联系方式咨询。', en: 'Reach out via any contact channel below to discuss scope.' },
+    paidNote: { zh: '详情通过联系方式咨询。', en: 'Inquire via any contact channel below.' },
     paidAction: { zh: '联系咨询', en: 'Inquire' },
-    ossTitle: { zh: '开源协作', en: 'Open Source' },
-    ossNote: { zh: '会对感兴趣的开源项目无偿提供帮助。', en: 'Happy to contribute pro bono to open-source projects I find compelling.' },
-    maibotRole: { zh: '曾为 MaiBot 的文档及社区作出贡献', en: 'Contributed to MaiBot documentation & community' },
-    maibotCta: { zh: '查看 MaiBot 文档', en: 'MaiBot Docs' },
   },
   games: {
     heading: { zh: '常玩游戏', en: 'Games' },
@@ -118,7 +133,7 @@ export const COPY = {
     heading: { zh: '歌单与留白', en: 'Playlist & Archive' },
     playlistTitle: { zh: 'Bilibili 收藏歌单', en: 'Bilibili Playlist' },
     playlistCta: { zh: '去听歌', en: 'Listen on Bilibili' },
-    projectsTitle: { zh: '开源项目', en: 'Open-Source Projects' },
+    projectsTitle: { zh: '更多开源项目', en: 'More Open-Source Projects' },
     articlesTitle: { zh: '文章', en: 'Articles' },
     placeholder: { zh: '待补充', en: 'Coming soon' },
   },
@@ -157,6 +172,9 @@ export const SKILL_ROWS: SkillRow[] = [
   },
 ];
 
+// Native-ratio matched 12-column gallery layout preventing edge cropping of focal subjects:
+// Row 1: Genshin (1.78) 6 cols + ZZZ (1.78, bottom banner cropped cleanly) 6 cols
+// Row 2: Delta Force (2.14) 5 cols + Phigros (1.90) 4 cols + Minecraft (1.00 square) 3 cols
 export const GAMES: GameEntry[] = [
   {
     id: 'genshin',
@@ -165,7 +183,9 @@ export const GAMES: GameEntry[] = [
     copyValue: '279459622',
     url: 'https://genshin.hoyoverse.com/en/home',
     image: '/media/game-genshin.webp',
-    objectPosition: 'center 35%',
+    objectPosition: '50% 18%',
+    gridSpanClass: 'sm:col-span-1 lg:col-span-6',
+    aspectClass: 'aspect-[16/9]',
   },
   {
     id: 'zzz',
@@ -174,17 +194,10 @@ export const GAMES: GameEntry[] = [
     copyValue: '14846660',
     url: 'https://zzz.hoyoverse.com/',
     image: '/media/game-zzz.webp',
-    objectPosition: 'center 25%',
-  },
-  {
-    id: 'minecraft',
-    name: { zh: 'Minecraft', en: 'Minecraft' },
-    accountText: { zh: '微软正版 · ID: STM__fan', en: 'Microsoft · ID: STM__fan' },
-    copyValue: 'STM__fan',
-    copyNote: { zh: '两个下划线', en: 'two underscores' },
-    url: 'https://www.minecraft.net/',
-    image: '/media/game-minecraft.jpg',
-    objectPosition: 'center 45%',
+    objectPosition: '50% 10%',
+    imgClassName: 'scale-[1.16] origin-top',
+    gridSpanClass: 'sm:col-span-1 lg:col-span-6',
+    aspectClass: 'aspect-[16/9]',
   },
   {
     id: 'delta-force',
@@ -192,7 +205,9 @@ export const GAMES: GameEntry[] = [
     accountText: { zh: '账号未提供', en: 'Account unlisted' },
     url: 'https://df.qq.com/',
     image: '/media/game-deltaforce.jpg',
-    objectPosition: 'center 20%',
+    objectPosition: '28% 22%',
+    gridSpanClass: 'sm:col-span-2 lg:col-span-5',
+    aspectClass: 'aspect-[16/9] lg:aspect-auto lg:h-[252px]',
   },
   {
     id: 'phigros',
@@ -200,7 +215,21 @@ export const GAMES: GameEntry[] = [
     accountText: { zh: '账号未提供', en: 'Account unlisted' },
     url: 'https://zh.moegirl.org.cn/Phigros',
     image: '/media/game-phigros.webp',
-    objectPosition: 'center center',
+    objectPosition: '50% 36%',
+    gridSpanClass: 'sm:col-span-1 lg:col-span-4',
+    aspectClass: 'aspect-[16/10] lg:aspect-auto lg:h-[252px]',
+  },
+  {
+    id: 'minecraft',
+    name: { zh: 'Minecraft', en: 'Minecraft' },
+    accountText: { zh: '微软正版 · STM__fan', en: 'Microsoft · STM__fan' },
+    copyValue: 'STM__fan',
+    copyNote: { zh: '两个下划线', en: 'two underscores' },
+    url: 'https://www.minecraft.net/',
+    image: '/media/game-minecraft.jpg',
+    objectPosition: '50% 28%',
+    gridSpanClass: 'sm:col-span-1 lg:col-span-3',
+    aspectClass: 'aspect-square lg:aspect-auto lg:h-[252px]',
   },
 ];
 
@@ -211,7 +240,8 @@ export const CHARACTERS: CharacterEntry[] = [
     enName: 'Wriothesley',
     game: { zh: '原神', en: 'Genshin Impact' },
     image: '/media/char-wriothesley.webp',
-    objectPosition: '50% 18%',
+    objectPosition: '50% 24%',
+    expandedScale: 1.06,
   },
   {
     id: 'varka',
@@ -219,7 +249,8 @@ export const CHARACTERS: CharacterEntry[] = [
     enName: 'Varka',
     game: { zh: '原神', en: 'Genshin Impact' },
     image: '/media/char-varka.webp',
-    objectPosition: '50% 16%',
+    objectPosition: '50% 23%',
+    expandedScale: 1.06,
   },
   {
     id: 'von-lycaon',
@@ -227,7 +258,8 @@ export const CHARACTERS: CharacterEntry[] = [
     enName: 'Von Lycaon',
     game: { zh: '绝区零', en: 'Zenless Zone Zero' },
     image: '/media/char-lycaon.webp',
-    objectPosition: '50% 12%',
+    objectPosition: '50% 10%',
+    collapsedPosition: '56% 14%',
     isCutout: true,
   },
   {
@@ -236,7 +268,7 @@ export const CHARACTERS: CharacterEntry[] = [
     enName: 'Vyron',
     game: { zh: '三角洲行动', en: 'Delta Force' },
     image: '/media/char-vyron.jpg',
-    objectPosition: '50% 18%',
+    objectPosition: '52% 10%',
   },
   {
     id: 'gizmo',
@@ -244,6 +276,6 @@ export const CHARACTERS: CharacterEntry[] = [
     enName: 'Gizmo',
     game: { zh: '三角洲行动', en: 'Delta Force' },
     image: '/media/char-gizmo.jpg',
-    objectPosition: '50% 16%',
+    objectPosition: '50% 14%',
   },
 ];

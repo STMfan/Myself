@@ -13,78 +13,83 @@ export function ActAboutCraft({ locale }: ActAboutCraftProps) {
       id="ch-about"
       className="chapter-section relative z-20 mx-auto max-w-7xl px-5 sm:px-10 lg:px-16"
     >
-      {/* Top Split: Portrait + Minimal Bio */}
-      <div className="grid grid-cols-1 gap-10 border-t pt-12 lg:grid-cols-12 lg:items-start lg:gap-12" style={{ borderColor: 'var(--line)' }}>
-        <div className="reveal-item lg:col-span-4" style={{ '--stagger': '0ms' } as CSSProperties}>
-          <div className="media-tile overflow-hidden rounded-2xl border" style={{ borderColor: 'var(--line)', backgroundColor: 'var(--surface)' }}>
+      {/* Compact Crisp Identity Header (128px Retina-sharp GitHub Avatar) */}
+      <div
+        className="reveal-item border-t pt-12"
+        style={{ '--stagger': '0ms', borderColor: 'var(--line)' } as CSSProperties}
+      >
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+          <div
+            className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border sm:h-28 sm:w-28"
+            style={{ borderColor: 'var(--line)', backgroundColor: 'var(--surface)' }}
+          >
             <img
               src={ASSETS.githubAvatar}
               alt="STMfan Avatar"
-              width={320}
-              height={320}
+              width={112}
+              height={112}
               loading="lazy"
               decoding="async"
-              className="aspect-square w-full object-cover"
+              className="h-full w-full object-cover"
             />
+          </div>
+
+          <div className="max-w-2xl">
+            <h2 className="font-display text-section font-medium">
+              {about.heading[locale]}
+            </h2>
+            <p className="text-body mt-3 leading-[1.8]" style={{ color: 'var(--ink-muted)' }}>
+              {about.bio[locale]}
+            </p>
           </div>
         </div>
 
-        <div className="reveal-item lg:col-span-8" style={{ '--stagger': '90ms' } as CSSProperties}>
-          <h2 className="font-display text-section font-medium">
-            {about.heading[locale]}
-          </h2>
-
-          <p className="text-body mt-5 max-w-2xl leading-[1.85]" style={{ color: 'var(--ink-muted)' }}>
-            {about.bio[locale]}
-          </p>
-
-          <dl className="mt-8 grid grid-cols-1 gap-5 border-t pt-6 sm:grid-cols-3" style={{ borderColor: 'var(--line)' }}>
-            {about.facts.map((fact) => (
-              <div key={fact.label.en}>
-                <dt className="text-xs font-medium" style={{ color: 'var(--ink-muted)' }}>
-                  {fact.label[locale]}
-                </dt>
-                <dd className="mt-1.5 text-sm font-semibold" style={{ color: 'var(--ink)' }}>
-                  {fact.value[locale]}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <dl className="mt-8 grid grid-cols-1 gap-5 border-t pt-6 sm:grid-cols-3" style={{ borderColor: 'var(--line)' }}>
+          {about.facts.map((fact) => (
+            <div key={fact.label.en}>
+              <dt className="text-xs font-medium" style={{ color: 'var(--ink-muted)' }}>
+                {fact.label[locale]}
+              </dt>
+              <dd className="mt-1.5 text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+                {fact.value[locale]}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      {/* Panoramic Server Monolith Art Plate */}
+      {/* Panoramic Server Monolith Plate (Ratio-matched so moon & spires never clip) */}
       <div
-        className="reveal-item media-tile mt-14 overflow-hidden rounded-2xl border"
-        style={{ '--stagger': '120ms', borderColor: 'var(--line)' } as CSSProperties}
+        className="reveal-item media-tile mt-12 overflow-hidden rounded-2xl border"
+        style={{ '--stagger': '100ms', borderColor: 'var(--line)' } as CSSProperties}
       >
-        <div className="relative h-48 w-full overflow-hidden sm:h-64 lg:h-72">
+        <div className="relative aspect-[16/8.2] max-h-[430px] w-full overflow-hidden">
           <img
             src={ASSETS.serverMonolith}
             alt="Debian servers and Python backend artwork"
             loading="lazy"
             decoding="async"
-            className="sda-parallax-plate h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-[50%_38%]"
           />
           <div
-            className="absolute inset-0"
+            className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, transparent 35%, rgba(10, 13, 19, 0.78) 100%)',
+                'linear-gradient(180deg, transparent 48%, rgba(10, 13, 19, 0.82) 100%)',
             }}
           />
-          <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-6 sm:left-7 sm:right-7">
+          <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-3 sm:bottom-6 sm:left-7 sm:right-7">
             <h3 className="font-display text-sub font-medium text-[#f4f6fa]">
               {about.skillsHeading[locale]}
             </h3>
-            <span className="font-mono-tech text-xs text-[#d6deeb]">
+            <span className="font-mono-tech text-xs text-[#dce4f2]">
               Python · FastAPI · Debian · Vibe Coding
             </span>
           </div>
         </div>
       </div>
 
-      {/* Flat Hairline Skill Index (Zero nested cards, zero fake percentages) */}
+      {/* Flat Hairline Skill Index */}
       <div className="mt-6 divide-y border-b" style={{ borderColor: 'var(--line)' }}>
         {SKILL_ROWS.map((skill, idx) => (
           <div

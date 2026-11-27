@@ -19,13 +19,15 @@ assert(html.includes('color-scheme'), 'dist/index.html missing color-scheme meta
 
 const requiredFiles = [
   '_headers',
-  'favicon.svg',
+  'favicon.png',
   'THIRD-PARTY-LICENSES.txt',
   'art/sublunary-horizon.jpg',
   'art/server-monolith.jpg',
   'art/astrolabe-emblem.jpg',
   'art/astrolabe-silver.jpg',
   'art/syzygy-finale.jpg',
+  'media/synaxis-ask.png',
+  'media/synaxis-derivative.png',
   'media/char-wriothesley.webp',
   'media/char-varka.webp',
   'media/char-lycaon.webp',

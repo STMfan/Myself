@@ -45,24 +45,24 @@ export function ActContact({ locale, onCopy, onBackTop }: ActContactProps) {
       className="chapter-section relative z-20 mx-auto max-w-7xl px-5 pb-14 sm:px-10 lg:px-16"
     >
       <div className="border-t pt-12" style={{ borderColor: 'var(--line)' }}>
-        {/* Full-clarity Panoramic Syzygy Finale Print Plate */}
+        {/* Ratio-matched Syzygy Finale Print Plate (preserves top eclipse with headroom & bottom golden water ripples) */}
         <div
           className="reveal-item media-tile mb-10 overflow-hidden rounded-2xl border"
           style={{ borderColor: 'var(--line)' }}
         >
-          <div className="relative h-44 w-full overflow-hidden sm:h-56 lg:h-64">
+          <div className="relative aspect-[16/9] max-h-[480px] w-full overflow-hidden">
             <img
               src={ASSETS.syzygyFinale}
               alt="Syzygy eclipse over calm water"
               loading="lazy"
               decoding="async"
-              className="sda-parallax-plate h-full w-full object-cover object-center"
+              className="h-full w-full object-cover object-center"
             />
             <div
-              className="absolute inset-0"
+              className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, transparent 25%, rgba(10,13,19,0.82) 100%)',
+                  'linear-gradient(180deg, transparent 48%, rgba(10,13,19,0.78) 100%)',
               }}
             />
             <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-4">

@@ -29,6 +29,8 @@ assert(
   'Playlist URL mismatch',
 );
 assert(LINKS.maibotDocs === 'https://docs.mai-mai.org/', 'MaiBot docs URL mismatch');
+assert(LINKS.synaxisBackend === 'https://github.com/STMfan/Synaxis-backend', 'Synaxis backend URL mismatch');
+assert(LINKS.synaxisFrontend === 'https://github.com/STMfan/Synaxis-frontend', 'Synaxis frontend URL mismatch');
 
 assert(GAMES.length === 5, `Expected 5 games, found ${GAMES.length}`);
 assert(GAMES.some((g) => g.copyValue === '279459622'), 'Missing Genshin UID 279459622');
@@ -52,6 +54,8 @@ const localImages = [
   ASSETS.astrolabeDark,
   ASSETS.astrolabeLight,
   ASSETS.syzygyFinale,
+  ASSETS.synaxisAsk,
+  ASSETS.synaxisDerivative,
   ...GAMES.map((g) => g.image),
   ...CHARACTERS.map((c) => c.image),
 ];
